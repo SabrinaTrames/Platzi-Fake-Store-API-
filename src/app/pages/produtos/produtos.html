@@ -1,0 +1,53 @@
+<div class="menu">
+  <a routerLink="/produtos">Produtos</a>
+  <a routerLink="/categorias">Categorias</a>
+  <button (click)="sair()">Sair</button>
+</div>
+
+<div class="container">
+  <h1>Produtos</h1>
+
+  <div class="card">
+    <h3>Filtros</h3>
+
+    <div class="filtros">
+      <div class="campo">
+        <label>Nome do produto</label>
+        <input type="text" [(ngModel)]="filtroNome">
+      </div>
+
+      <div class="campo">
+        <label>Preço máximo</label>
+        <input type="number" [(ngModel)]="filtroPreco">
+      </div>
+
+      <div class="acoes-filtro">
+        <a routerLink="/produtos/novo" class="btn">Novo produto</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    @for (produto of produtosFiltrados(); track produto.id) {
+      <div class="card">
+        <img class="produto-img" [src]="produto.images[0]">
+
+        <h3>{{ produto.title }}</h3>
+
+        <p class="descricao-produto">{{ produto.description }}</p>
+
+        <span class="preco">R$ {{ produto.price }}</span>
+
+        <div class="acoes-card">
+          <a class="btn" [routerLink]="['/produtos/editar', produto.id]">
+            Editar
+          </a>
+
+          <button class="btn-danger" (click)="excluir(produto)">
+            Excluir
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

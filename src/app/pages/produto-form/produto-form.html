@@ -1,0 +1,26 @@
+<div class="menu">
+  <a routerLink="/produtos">Produtos</a>
+  <a routerLink="/categorias">Categorias</a>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h1>{{ id ? 'Editar produto' : 'Novo produto' }}</h1>
+
+    <label>Nome</label>
+    <input type="text" [(ngModel)]="produto.title" (ngModelChange)="marcarAlteracao()">
+
+    <label>Preço</label>
+    <input type="number" [(ngModel)]="produto.price" (ngModelChange)="marcarAlteracao()">
+
+    <label>Descrição</label>
+    <textarea [(ngModel)]="produto.description" (ngModelChange)="marcarAlteracao()"></textarea>
+
+    <label>Imagem</label>
+    <input type="text" [(ngModel)]="produto.image" (ngModelChange)="marcarAlteracao()">
+
+    <button (click)="salvar()">Salvar</button>
+
+    <a routerLink="/produtos" class="btn btn-secondary">Cancelar</a>
+  </div>
+</div>

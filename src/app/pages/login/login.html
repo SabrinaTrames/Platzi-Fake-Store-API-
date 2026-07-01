@@ -1,0 +1,21 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2>Login</h2>
+
+    <label>E-mail</label>
+    <input type="email" [(ngModel)]="email">
+
+    <label>Senha</label>
+    <input type="password" [(ngModel)]="senha">
+
+    <p class="erro">{{ erro }}</p>
+
+    <button (click)="entrar()">Entrar</button>
+
+    <p>
+      Usuário teste:<br>
+      john@mail.com<br>
+      changeme
+    </p>
+  </div>
+</div>
