@@ -27,27 +27,37 @@
     </div>
   </div>
 
-  <div class="grid">
-    @for (produto of produtosFiltrados(); track produto.id) {
-      <div class="card">
-        <img class="produto-img" [src]="produto.images[0]">
+  @if (carregando) {
+    <div class="card">
+      <h3>Carregando produtos...</h3>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (produto of produtosFiltrados(); track $index) {
+        <div class="card">
+          <img 
+            class="produto-img" 
+            [src]="produto.imagemCorrigida"
+            (error)="erroImagem($event)"
+          >
 
-        <h3>{{ produto.title }}</h3>
+          <h3>{{ produto.title }}</h3>
 
-        <p class="descricao-produto">{{ produto.description }}</p>
+          <p class="descricao-produto">{{ produto.description }}</p>
 
-        <span class="preco">R$ {{ produto.price }}</span>
+          <span class="preco">R$ {{ produto.price }}</span>
 
-        <div class="acoes-card">
-          <a class="btn" [routerLink]="['/produtos/editar', produto.id]">
-            Editar
-          </a>
+          <div class="acoes-card">
+            <a class="btn" [routerLink]="['/produtos/editar', produto.id]">
+              Editar
+            </a>
 
-          <button class="btn-danger" (click)="excluir(produto)">
-            Excluir
-          </button>
+            <button class="btn-danger" (click)="excluir(produto)">
+              Excluir
+            </button>
+          </div>
         </div>
-      </div>
-    }
-  </div>
+      }
+    </div>
+  }
 </div>

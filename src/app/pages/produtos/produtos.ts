@@ -14,6 +14,7 @@ export class ProdutosComponent {
   produtos: any[] = [];
   filtroNome = '';
   filtroPreco = '';
+  carregando = false;
 
   constructor(
     private produtoService: ProdutoService,
@@ -26,14 +27,60 @@ export class ProdutosComponent {
   }
 
   carregarProdutos() {
-    this.produtoService.listar().subscribe((dados: any[]) => {
-      this.produtos = dados;
+    this.carregando = true;
+    this.produtos = [];
+
+    this.produtoService.listar().subscribe({
+      next: (dados: any[]) => {
+        this.produtos = dados.map((produto) => {
+          return {
+            ...produto,
+            imagemCorrigida: this.corrigirImagem(produto)
+          };
+        });
+
+        this.carregando = false;
+      },
+      error: () => {
+        alert('Erro ao carregar produtos.');
+        this.carregando = false;
+      }
     });
+  }
+
+  corrigirImagem(produto: any) {
+    let imagem = '';
+
+    if (produto.images && produto.images.length > 0) {
+      imagem = produto.images[0];
+    }
+
+    if (!imagem) {
+      return 'https://placehold.co/300x200?text=Sem+Imagem';
+    }
+
+    imagem = String(imagem);
+    imagem = imagem.replace('[', '');
+    imagem = imagem.replace(']', '');
+    imagem = imagem.replaceAll('"', '');
+    imagem = imagem.trim();
+
+    if (!imagem.startsWith('http')) {
+      return 'https://placehold.co/300x200?text=Sem+Imagem';
+    }
+
+    return imagem;
+  }
+
+  erroImagem(event: any) {
+    event.target.src = 'https://placehold.co/300x200?text=Sem+Imagem';
   }
 
   produtosFiltrados() {
     return this.produtos.filter((produto) => {
-      const nomeOk = produto.title.toLowerCase().includes(this.filtroNome.toLowerCase());
+      const nomeOk = produto.title
+        .toLowerCase()
+        .includes(this.filtroNome.toLowerCase());
 
       const precoOk =
         this.filtroPreco === '' ||
